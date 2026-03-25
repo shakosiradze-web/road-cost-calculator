@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>საგზაო თვითღირებულების კალკულატორი</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg-dark:#0f1419;--bg-card:#1a2332;--bg-input:#252f3d;--border-color:#2d3a4d;--text-primary:#e8eaed;--text-secondary:#9aa0a6;--accent:#4285f4;--accent-hover:#5a9bf5;--success:#34a853;--highlight:#2d4a6f;--profit:#34a853;--error:#ea4335}
+body{font-family:'Noto Sans Georgian',sans-serif;background:var(--bg-dark);color:var(--text-primary);min-height:100vh;line-height:1.6}
+.container{max-width:1000px;margin:0 auto;padding:2rem 1.5rem}
+header{text-align:center;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border-color)}
+header h1{font-size:1.75rem;font-weight:700;margin-bottom:0.5rem;color:var(--text-primary)}
+.subtitle{color:var(--text-secondary);font-size:0.95rem}
+section{background:var(--bg-card);border-radius:12px;padding:1.75rem;margin-bottom:1.5rem;border:1px solid var(--border-color)}
+section h2{font-size:1.1rem;font-weight:600;margin-bottom:1rem;color:var(--text-primary);padding-bottom:0.5rem;border-bottom:1px solid var(--border-color)}
+section h2:not(:first-child){margin-top:1.5rem}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.form-grid.vat-mode{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.input-group{display:flex;flex-direction:column;gap:0.4rem}
+.input-group label{font-size:0.85rem;font-weight:500;color:var(--text-secondary)}
+.input-group input[type="number"],.input-group input[type="text"]{width:100%;padding:0.75rem 1rem;font-size:1rem;font-family:inherit;background:var(--bg-input);border:2px solid var(--border-color);border-radius:8px;color:var(--text-primary);transition:border-color .2s,box-shadow .2s}
+.input-group input:hover{border-color:#3d4f66}
+.input-group input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(66,133,244,.2)}
+.input-group input::placeholder{color:var(--text-secondary);opacity:.6}
+.checkbox-group,.radio-group{flex-direction:row;align-items:center}
+.checkbox-label,.radio-label{display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.9rem;color:var(--text-primary)}
+.checkbox-label input,.radio-label input{width:auto;min-width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.action-buttons{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem;justify-content:center}
+.btn{padding:1rem 2rem;font-size:1rem;font-weight:600;font-family:inherit;border:none;border-radius:10px;cursor:pointer;transition:background .2s,transform .15s}
+.btn:active{transform:scale(0.98)}
+.btn-calculate{background:var(--accent);color:#fff}
+.btn-calculate:hover{background:var(--accent-hover)}
+.btn-clear{background:var(--bg-input);color:var(--text-primary);border:2px solid var(--border-color)}
+.btn-clear:hover{background:#2d3a4d;border-color:#3d4f66}
+.btn-print{background:var(--success);color:#fff}
+.btn-print:hover{background:#2d8a47}
+.validation-message{padding:1rem;margin-bottom:1rem;border-radius:8px;font-size:0.9rem}
+.validation-message:empty{display:none}
+.validation-message.error{background:rgba(234,67,53,.15);border:1px solid var(--error);color:#f28b82}
+.output-section h2{margin-bottom:1.25rem}
+.result-block{margin-bottom:1.75rem}
+.result-block h3{font-size:1rem;font-weight:600;color:var(--text-secondary);margin-bottom:0.75rem;padding-left:0.25rem}
+.result-block.highlight-block h3{color:var(--accent)}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0.75rem}
+.result-card{background:var(--bg-input);border-radius:8px;padding:1rem;border:1px solid var(--border-color);display:flex;flex-direction:column;gap:0.35rem}
+.result-card.highlight{background:var(--highlight);border-color:var(--accent)}
+.result-card.profit{background:rgba(52,168,83,.12);border-color:var(--profit)}
+.result-label{font-size:0.8rem;color:var(--text-secondary);line-height:1.3}
+.result-value{font-size:1.1rem;font-weight:600;color:var(--text-primary)}
+.result-card.profit .result-value{color:var(--profit)}
+footer{text-align:center;padding:1.5rem;color:var(--text-secondary);font-size:0.85rem}
+@media print{body{background:#fff;color:#1a1a1a}.no-print{display:none!important}.container{max-width:100%;padding:0}.output-section{background:transparent;border:none;padding:0}.output-section h2{font-size:1.25rem;color:#1a1a1a;border-bottom:2px solid #333;padding-bottom:0.5rem;margin-bottom:1rem;page-break-after:avoid}.result-block{page-break-inside:avoid;margin-bottom:1.5rem}.result-block h3{font-size:1rem;color:#333;margin-bottom:0.5rem;page-break-after:avoid}.results-grid{grid-template-columns:repeat(2,1fr);gap:0.5rem}.result-card{background:#f5f5f5;border:1px solid #ddd;padding:0.6rem}.result-card.highlight{background:#e8f0fe;border-color:#4285f4}.result-card.profit{background:#e6f4ea;border-color:#34a853}.result-label{font-size:0.75rem;color:#555}.result-value{font-size:1rem;color:#1a1a1a}.result-card.profit .result-value{color:#1e7e34}.print-header{display:block!important;text-align:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid #333}.print-header h1{font-size:1.5rem;color:#1a1a1a}.print-header p{font-size:0.9rem;color:#555}}
+.print-only{display:none}
+@media print{.print-only{display:block!important}}
+@media (max-width:640px){.container{padding:1rem}header h1{font-size:1.4rem}.form-grid,.results-grid{grid-template-columns:1fr}.action-buttons{flex-direction:column}.btn{width:100%}}
+    </style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>საგზაო თვითღირებულების კალკულატორი</h1>
+<p class="subtitle">პროფესიონალური ხელსაწყო საპროექტო გამოთვლებისთვის</p>
+</header>
+<main>
+<div class="print-only print-header" aria-hidden="true"><h1>საგზაო თვითღირებულების ანგარიში</h1><p>გენერირებული: <span id="printDate"></span></p></div>
+<section class="input-section no-print">
+<h2>1. ძირითადი ველები</h2>
+<div class="form-grid">
+<div class="input-group"><label for="roadLength">გზის სიგრძე (მ)</label><input type="number" id="roadLength" placeholder="0" min="0" step="0.1"></div>
+<div class="input-group"><label for="roadWidth">გზის სიგანე (მ)</label><input type="number" id="roadWidth" placeholder="0" min="0" step="0.1"></div>
+<div class="input-group"><label for="concreteThickness">ბეტონის სისქე (სმ)</label><input type="number" id="concreteThickness" placeholder="0" min="0" step="0.5"></div>
+</div>
+<h2>2. ბეტონი</h2>
+<div class="form-grid">
+<div class="input-group"><label for="concretePrice">ბეტონის ფასი (1 მ³)</label><input type="number" id="concretePrice" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="concreteLoss">ბეტონის დანაკარგი (%)</label><input type="number" id="concreteLoss" placeholder="3" min="0" max="100" step="0.1" value="3"></div>
+<div class="input-group"><label for="concreteTransportDist">ბეტონის ტრანსპორტირების მანძილი (კმ)</label><input type="number" id="concreteTransportDist" placeholder="0" min="0" step="0.1"></div>
+<div class="input-group"><label for="concreteTransportPrice">ბეტონის ტრანსპორტირების ფასი 1 მ³ / 1 კმ-ზე</label><input type="number" id="concreteTransportPrice" placeholder="0" min="0" step="0.01"></div>
+</div>
+<h2>3. 0-40 მასალა</h2>
+<div class="form-grid">
+<div class="input-group"><label for="material040Price">0-40 მასალის ფასი (1 მ³)</label><input type="number" id="material040Price" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="material040Volume">0-40 მოცულობა (მ³) — ხელით</label><input type="number" id="material040Volume" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="material040Loss">0-40 დანაკარგი (%)</label><input type="number" id="material040Loss" placeholder="5" min="0" max="100" step="0.1" value="5"></div>
+<div class="input-group"><label for="material040TransportDist">0-40 ტრანსპორტირების მანძილი (კმ)</label><input type="number" id="material040TransportDist" placeholder="0" min="0" step="0.1"></div>
+<div class="input-group"><label for="material040TransportPrice">0-40 ტრანსპორტირების ფასი 1 მ³ / 1 კმ-ზე</label><input type="number" id="material040TransportPrice" placeholder="0" min="0" step="0.01"></div>
+</div>
+<h2>4. ბალასტი</h2>
+<div class="form-grid">
+<div class="input-group"><label for="ballastPrice">ბალასტის ფასი (1 მ³)</label><input type="number" id="ballastPrice" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="ballastVolume">ბალასტის მოცულობა (მ³) — ხელით</label><input type="number" id="ballastVolume" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="ballastLoss">ბალასტის დანაკარგი (%)</label><input type="number" id="ballastLoss" placeholder="5" min="0" max="100" step="0.1" value="5"></div>
+<div class="input-group"><label for="ballastTransportDist">ბალასტის ტრანსპორტირების მანძილი (კმ)</label><input type="number" id="ballastTransportDist" placeholder="0" min="0" step="0.1"></div>
+<div class="input-group"><label for="ballastTransportPrice">ბალასტის ტრანსპორტირების ფასი 1 მ³ / 1 კმ-ზე</label><input type="number" id="ballastTransportPrice" placeholder="0" min="0" step="0.01"></div>
+</div>
+<h2>5. სამუშაოები</h2>
+<div class="form-grid">
+<div class="input-group"><label for="armaturePrice">არმატურის (სეტკის) ფასი 1 კვ.მ-ზე</label><input type="number" id="armaturePrice" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="concreteLayingCost">ბეტონის დაგების ხარჯი 1 კვ.მ-ზე</label><input type="number" id="concreteLayingCost" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="subbaseCost">ვაკისის მოსწორება, მოშანდაკება და ტკეპნის ხარჯი 1 კვ.მ-ზე</label><input type="number" id="subbaseCost" placeholder="0" min="0" step="0.01"></div>
+</div>
+<h2>6. მიწის სამუშაოები</h2>
+<div class="form-grid">
+<div class="input-group"><label for="earthExcavationPrice">მიწის ამოჭრის ფასი 1 მ³-ზე</label><input type="number" id="earthExcavationPrice" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="earthVolume">მიწის გატანის მოცულობა (მ³) — ხელით</label><input type="number" id="earthVolume" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="earthTransportDist">მიწის გატანის მანძილი (კმ)</label><input type="number" id="earthTransportDist" placeholder="0" min="0" step="0.1"></div>
+<div class="input-group"><label for="earthTransportPrice">მიწის გატანის ტრანსპორტირების ფასი 1 მ³ / 1 კმ-ზე</label><input type="number" id="earthTransportPrice" placeholder="0" min="0" step="0.01"></div>
+</div>
+<h2>7. სანიაღვრე</h2>
+<div class="form-grid">
+<div class="input-group"><label for="drainageLength">სანიაღვრის სიგრძე (მ) — ხელით</label><input type="number" id="drainageLength" placeholder="0" min="0" step="0.1"></div>
+<div class="input-group"><label for="drainageChannelPrice">სანიაღვრე არხის ღირებულება 2 მ-ზე</label><input type="number" id="drainageChannelPrice" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="drainageInstallCost">სანიაღვრე არხის ჩადების ხარჯი 2 მ-ზე</label><input type="number" id="drainageInstallCost" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="drainageTransportDist">სანიაღვრის ტრანსპორტირების მანძილი (კმ)</label><input type="number" id="drainageTransportDist" placeholder="0" min="0" step="0.1"></div>
+<div class="input-group"><label for="drainageTransportPrice">სანიაღვრის ტრანსპორტირების ფასი 1 ცალი / 1 კმ-ზე</label><input type="number" id="drainageTransportPrice" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="drainageGratePrice">ცხაურის ღირებულება 2 მ-ზე</label><input type="number" id="drainageGratePrice" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group checkbox-group"><label class="checkbox-label"><input type="checkbox" id="drainageGrateUsed"> ცხაური გამოიყენება</label></div>
+</div>
+<h2>8. დამატებითი ხარჯები</h2>
+<div class="form-grid">
+<div class="input-group"><label for="excavatorCost">კატოკის ხარჯი</label><input type="number" id="excavatorCost" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="tractorCost">ტრაქტორის ხარჯი</label><input type="number" id="tractorCost" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="manCost">მანის ხარჯი</label><input type="number" id="manCost" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="servicePersonnelCost">მომსახურე პირების ხარჯი</label><input type="number" id="servicePersonnelCost" placeholder="0" min="0" step="0.01"></div>
+<div class="input-group"><label for="fuelCost">საწვავის ჯამური ხარჯი</label><input type="number" id="fuelCost" placeholder="0" min="0" step="0.01"></div>
+</div>
+<h2>9. პროცენტები</h2>
+<div class="form-grid">
+<div class="input-group"><label for="contingencyPercent">გაუთვალისწინებელი ხარჯი (%)</label><input type="number" id="contingencyPercent" placeholder="0" min="0" max="100" step="0.1"></div>
+<div class="input-group"><label for="overheadPercent">ზედნადები / ადმინისტრაციული ხარჯი (%)</label><input type="number" id="overheadPercent" placeholder="0" min="0" max="100" step="0.1"></div>
+<div class="input-group"><label for="profitPercent">მოგების პროცენტი (%)</label><input type="number" id="profitPercent" placeholder="0" min="0" max="100" step="0.1"></div>
+</div>
+<h2>10. დღგ რეჟიმი</h2>
+<div class="form-grid vat-mode">
+<div class="input-group radio-group"><label class="radio-label"><input type="radio" name="vatMode" id="vatWithout" value="without" checked> დღგ გარეშე</label></div>
+<div class="input-group radio-group"><label class="radio-label"><input type="radio" name="vatMode" id="vatWith" value="with"> დღგ-ით (18%)</label></div>
+</div>
+<div class="action-buttons">
+<button type="button" class="btn btn-calculate" id="calculateBtn">კალკულაცია</button>
+<button type="button" class="btn btn-clear" id="clearBtn">გასუფთავება</button>
+<button type="button" class="btn btn-print" id="printBtn">ბეჭდვა / PDF</button>
+</div>
+</section>
+<div id="validationMessage" class="validation-message no-print" aria-live="polite"></div>
+<section class="output-section">
+<h2>შედეგები</h2>
+<div class="result-block">
+<h3>1) ძირითადი ტექნიკური შედეგები</h3>
+<div class="results-grid">
+<div class="result-card"><span class="result-label">გზის ფართობი (კვ.მ)</span><span class="result-value" id="outRoadArea">—</span></div>
+<div class="result-card"><span class="result-label">ბეტონის მოცულობა (მ³)</span><span class="result-value" id="outConcreteVolume">—</span></div>
+<div class="result-card"><span class="result-label">0-40 მოცულობა (მ³)</span><span class="result-value" id="outMaterial040Volume">—</span></div>
+<div class="result-card"><span class="result-label">ბალასტის მოცულობა (მ³)</span><span class="result-value" id="outBallastVolume">—</span></div>
+<div class="result-card"><span class="result-label">მიწის გატანის მოცულობა (მ³)</span><span class="result-value" id="outEarthVolume">—</span></div>
+<div class="result-card"><span class="result-label">სანიაღვრის 2 მ-იანი სექციების რაოდენობა</span><span class="result-value" id="outDrainageSections">—</span></div>
+</div>
+</div>
+<div class="result-block">
+<h3>2) ძირითადი ხარჯების დეტალიზაცია</h3>
+<div class="results-grid">
+<div class="result-card"><span class="result-label">ბეტონის მასალის სრული ღირებულება</span><span class="result-value" id="outConcreteMaterialCost">—</span></div>
+<div class="result-card"><span class="result-label">ბეტონის ტრანსპორტირების სრული ღირებულება</span><span class="result-value" id="outConcreteTransportCost">—</span></div>
+<div class="result-card"><span class="result-label">0-40 მასალის სრული ღირებულება</span><span class="result-value" id="outMaterial040Cost">—</span></div>
+<div class="result-card"><span class="result-label">0-40 ტრანსპორტირების სრული ღირებულება</span><span class="result-value" id="outMaterial040TransportCost">—</span></div>
+<div class="result-card"><span class="result-label">ბალასტის მასალის სრული ღირებულება</span><span class="result-value" id="outBallastMaterialCost">—</span></div>
+<div class="result-card"><span class="result-label">ბალასტის ტრანსპორტირების სრული ღირებულება</span><span class="result-value" id="outBallastTransportCost">—</span></div>
+<div class="result-card"><span class="result-label">არმატურის სრული ღირებულება</span><span class="result-value" id="outArmatureCost">—</span></div>
+<div class="result-card"><span class="result-label">ბეტონის დაგების სრული ღირებულება</span><span class="result-value" id="outConcreteLayingCost">—</span></div>
+<div class="result-card"><span class="result-label">ვაკისის მოსწორება / მოშანდაკება / ტკეპნის სრული ღირებულება</span><span class="result-value" id="outSubbaseCost">—</span></div>
+<div class="result-card"><span class="result-label">მიწის ამოჭრა და გატანა სრული ღირებულება</span><span class="result-value" id="outEarthCost">—</span></div>
+<div class="result-card"><span class="result-label">სანიაღვრე სისტემის სრული ღირებულება</span><span class="result-value" id="outDrainageCost">—</span></div>
+<div class="result-card"><span class="result-label">კატოკის ხარჯი</span><span class="result-value" id="outExcavatorCost">—</span></div>
+<div class="result-card"><span class="result-label">ტრაქტორის ხარჯი</span><span class="result-value" id="outTractorCost">—</span></div>
+<div class="result-card"><span class="result-label">მანის ხარჯი</span><span class="result-value" id="outManCost">—</span></div>
+<div class="result-card"><span class="result-label">მომსახურე პირების ხარჯი</span><span class="result-value" id="outServicePersonnelCost">—</span></div>
+<div class="result-card"><span class="result-label">საწვავის ჯამური ხარჯი</span><span class="result-value" id="outFuelCost">—</span></div>
+</div>
+</div>
+<div class="result-block highlight-block">
+<h3>3) ფინანსური შეჯამება</h3>
+<div class="results-grid">
+<div class="result-card"><span class="result-label">პირდაპირი ძირითადი ხარჯების ჯამი</span><span class="result-value" id="outDirectCostsTotal">—</span></div>
+<div class="result-card"><span class="result-label">გაუთვალისწინებელი ხარჯი (ლარი)</span><span class="result-value" id="outContingencyCost">—</span></div>
+<div class="result-card"><span class="result-label">ზედნადები / ადმინისტრაციული ხარჯი (ლარი)</span><span class="result-value" id="outOverheadCost">—</span></div>
+<div class="result-card"><span class="result-label">სრული თვითღირებულება დღგ-ს გარეშე</span><span class="result-value" id="outFullCostWithoutVat">—</span></div>
+<div class="result-card profit"><span class="result-label">მოგება (ლარი)</span><span class="result-value" id="outProfit">—</span></div>
+<div class="result-card"><span class="result-label">საბოლოო ფასი დღგ-ს გარეშე</span><span class="result-value" id="outFinalPriceWithoutVat">—</span></div>
+<div class="result-card"><span class="result-label">დღგ (ლარი)</span><span class="result-value" id="outVatAmount">—</span></div>
+<div class="result-card highlight"><span class="result-label">საბოლოო ფასი დღგ-ით</span><span class="result-value" id="outFinalPriceWithVat">—</span></div>
+</div>
+</div>
+<div class="result-block">
+<h3>4) ერთეულზე ფასი</h3>
+<div class="results-grid">
+<div class="result-card"><span class="result-label">1 კვ.მ სრული თვითღირებულება</span><span class="result-value" id="outCostPerSqm">—</span></div>
+<div class="result-card"><span class="result-label">1 კვ.მ საბოლოო ფასი</span><span class="result-value" id="outPricePerSqm">—</span></div>
+<div class="result-card"><span class="result-label">1 კვ.მ საბოლოო ფასი დღგ-ით</span><span class="result-value" id="outPricePerSqmWithVat">—</span></div>
+<div class="result-card"><span class="result-label">1 გრძ.მ სრული თვითღირებულება</span><span class="result-value" id="outCostPerMeter">—</span></div>
+<div class="result-card"><span class="result-label">1 გრძ.მ საბოლოო ფასი</span><span class="result-value" id="outPricePerMeter">—</span></div>
+</div>
+</div>
+<div class="result-block">
+<h3>5) ადგილზე მიტანილი ერთეულის ფასები</h3>
+<div class="results-grid">
+<div class="result-card"><span class="result-label">ბეტონის ფასი ადგილზე მიტანილი (1 მ³)</span><span class="result-value" id="outConcretePriceDelivered">—</span></div>
+<div class="result-card"><span class="result-label">0-40 ფასი ადგილზე მიტანილი (1 მ³)</span><span class="result-value" id="outMaterial040PriceDelivered">—</span></div>
+<div class="result-card"><span class="result-label">ბალასტის ფასი ადგილზე მიტანილი (1 მ³)</span><span class="result-value" id="outBallastPriceDelivered">—</span></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="no-print"><p>საგზაო თვითღირებულების კალკულატორი — ყველა ველი სავალდებულო არ არის, ცარიელი ველები 0-ად ითვლება</p></footer>
+</div>
+<script>
+(function(){'use strict';
+var INPUT_IDS=['roadLength','roadWidth','concreteThickness','concretePrice','concreteLoss','concreteTransportDist','concreteTransportPrice','material040Price','material040Volume','material040Loss','material040TransportDist','material040TransportPrice','ballastPrice','ballastVolume','ballastLoss','ballastTransportDist','ballastTransportPrice','armaturePrice','concreteLayingCost','subbaseCost','earthExcavationPrice','earthVolume','earthTransportDist','earthTransportPrice','drainageLength','drainageChannelPrice','drainageInstallCost','drainageTransportDist','drainageTransportPrice','drainageGratePrice','excavatorCost','tractorCost','manCost','servicePersonnelCost','fuelCost','contingencyPercent','overheadPercent','profitPercent'];
+var elements={};
+function init(){INPUT_IDS.forEach(function(id){elements[id]=document.getElementById(id);});elements.drainageGrateUsed=document.getElementById('drainageGrateUsed');elements.vatWithout=document.getElementById('vatWithout');elements.vatWith=document.getElementById('vatWith');elements.calculateBtn=document.getElementById('calculateBtn');elements.clearBtn=document.getElementById('clearBtn');elements.printBtn=document.getElementById('printBtn');elements.validationMessage=document.getElementById('validationMessage');bindEvents();calculate();}
+function getValue(id){var el=elements[id];if(!el)return 0;var val=parseFloat(el.value);return(typeof val==='number'&&!isNaN(val)&&val>=0)?val:0;}
+function getCheckbox(id){var el=elements[id];return el?el.checked:false;}
+function isVatIncluded(){return elements.vatWith?elements.vatWith.checked:false;}
+function formatNumber(val,decimals){if(val===null||val===undefined||(typeof val==='number'&&isNaN(val)))return'—';var n=Number(val);if(n===0&&decimals===0)return'0';return n.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+function setResult(id,value,unit,decimals){var el=document.getElementById(id);if(!el)return;el.textContent=(value!=null&&!isNaN(value))?formatNumber(value,decimals)+(unit?' '+unit:''):'—';}
+function validate(){var errors=[];var length=getValue('roadLength');var width=getValue('roadWidth');INPUT_IDS.forEach(function(id){var el=elements[id];if(el&&el.type==='number'){var v=parseFloat(el.value);if(el.value!==''&&!isNaN(v)&&v<0){errors.push(el.previousElementSibling?el.previousElementSibling.textContent:id+': უარყოფითი მნიშვნელობა არ დასაშვებია');}}});if(length<0||width<0){errors.push('გზის სიგრძე და სიგანე არ შეიძლება იყოს უარყოფითი.');}else if(length<=0||width<=0){errors.push('ყურადღება: გზის სიგრძე და სიგანე უნდა იყოს 0-ზე მეტი ძირითადი გამოთვლებისთვის.');}
+var msgEl=elements.validationMessage;if(msgEl){msgEl.textContent=errors.length?errors.join(' '):'';msgEl.className='validation-message no-print'+(errors.length?' error':'');}return errors.length===0;}
+function calculate(){var length=getValue('roadLength');var width=getValue('roadWidth');var thicknessCm=getValue('concreteThickness');var concretePrice=getValue('concretePrice');var concreteLoss=getValue('concreteLoss');var concreteTransportDist=getValue('concreteTransportDist');var concreteTransportPrice=getValue('concreteTransportPrice');var material040Price=getValue('material040Price');var material040Volume=getValue('material040Volume');var material040Loss=getValue('material040Loss');var material040TransportDist=getValue('material040TransportDist');var material040TransportPrice=getValue('material040TransportPrice');var ballastPrice=getValue('ballastPrice');var ballastVolume=getValue('ballastVolume');var ballastLoss=getValue('ballastLoss');var ballastTransportDist=getValue('ballastTransportDist');var ballastTransportPrice=getValue('ballastTransportPrice');var armaturePrice=getValue('armaturePrice');var concreteLayingCost=getValue('concreteLayingCost');var subbaseCost=getValue('subbaseCost');var earthExcavationPrice=getValue('earthExcavationPrice');var earthVolume=getValue('earthVolume');var earthTransportDist=getValue('earthTransportDist');var earthTransportPrice=getValue('earthTransportPrice');var drainageLength=getValue('drainageLength');var drainageChannelPrice=getValue('drainageChannelPrice');var drainageInstallCost=getValue('drainageInstallCost');var drainageTransportDist=getValue('drainageTransportDist');var drainageTransportPrice=getValue('drainageTransportPrice');var drainageGratePrice=getValue('drainageGratePrice');var drainageGrateUsed=getCheckbox('drainageGrateUsed');var excavatorCost=getValue('excavatorCost');var tractorCost=getValue('tractorCost');var manCost=getValue('manCost');var servicePersonnelCost=getValue('servicePersonnelCost');var fuelCost=getValue('fuelCost');var contingencyPercent=getValue('contingencyPercent');var overheadPercent=getValue('overheadPercent');var profitPercent=getValue('profitPercent');
+var roadArea=length*width;var concreteBaseVolume=roadArea*(thicknessCm/100);var concreteVolumeWithLoss=concreteBaseVolume*(1+concreteLoss/100);var material040VolumeWithLoss=material040Volume*(1+material040Loss/100);var ballastVolumeWithLoss=ballastVolume*(1+ballastLoss/100);var concreteTransportCost=concreteVolumeWithLoss*concreteTransportDist*concreteTransportPrice;var concretePriceDelivered=concretePrice+(concreteTransportDist*concreteTransportPrice);var material040TransportCost=material040VolumeWithLoss*material040TransportDist*material040TransportPrice;var material040PriceDelivered=material040Price+(material040TransportDist*material040TransportPrice);var ballastTransportCost=ballastVolumeWithLoss*ballastTransportDist*ballastTransportPrice;var ballastPriceDelivered=ballastPrice+(ballastTransportDist*ballastTransportPrice);var earthExcavationCost=earthVolume*earthExcavationPrice;var earthTransportCost=earthVolume*earthTransportDist*earthTransportPrice;var earthTotalCost=earthExcavationCost+earthTransportCost;var drainageSections=drainageLength>0?Math.ceil(drainageLength/2):0;var drainageTransportCost=drainageSections*drainageTransportDist*drainageTransportPrice;var drainageTotalCost=0;if(drainageLength>0){drainageTotalCost=(drainageSections*drainageChannelPrice)+(drainageSections*drainageInstallCost)+drainageTransportCost;if(drainageGrateUsed)drainageTotalCost+=drainageSections*drainageGratePrice;}
+var armatureTotalCost=roadArea*armaturePrice;var concreteLayingTotalCost=roadArea*concreteLayingCost;var subbaseTotalCost=roadArea*subbaseCost;var concreteMaterialCost=concreteVolumeWithLoss*concretePrice;var material040MaterialCost=material040VolumeWithLoss*material040Price;var ballastMaterialCost=ballastVolumeWithLoss*ballastPrice;var directCostsTotal=concreteMaterialCost+concreteTransportCost+material040MaterialCost+material040TransportCost+ballastMaterialCost+ballastTransportCost+armatureTotalCost+concreteLayingTotalCost+subbaseTotalCost+earthTotalCost+drainageTotalCost+excavatorCost+tractorCost+manCost+servicePersonnelCost+fuelCost;var contingencyCost=directCostsTotal*(contingencyPercent/100);var overheadCost=directCostsTotal*(overheadPercent/100);var fullCostWithoutVat=directCostsTotal+contingencyCost+overheadCost;var profit=fullCostWithoutVat*(profitPercent/100);var finalPriceWithoutVat=fullCostWithoutVat+profit;var vatAmount=isVatIncluded()?finalPriceWithoutVat*0.18:0;var finalPriceWithVat=finalPriceWithoutVat+vatAmount;var costPerSqm=roadArea>0?fullCostWithoutVat/roadArea:0;var pricePerSqm=roadArea>0?finalPriceWithoutVat/roadArea:0;var pricePerSqmWithVat=roadArea>0?finalPriceWithVat/roadArea:0;var costPerMeter=length>0?fullCostWithoutVat/length:0;var pricePerMeter=length>0?finalPriceWithoutVat/length:0;var hasData=length>0&&width>0;
+setResult('outRoadArea',hasData?roadArea:null,'კვ.მ',2);setResult('outConcreteVolume',hasData?concreteBaseVolume:null,'მ³',2);setResult('outMaterial040Volume',material040Volume,'მ³',2);setResult('outBallastVolume',ballastVolume,'მ³',2);setResult('outEarthVolume',earthVolume,'მ³',2);setResult('outDrainageSections',drainageSections,'',0);setResult('outConcreteMaterialCost',concreteMaterialCost,'ლარი',2);setResult('outConcreteTransportCost',concreteTransportCost,'ლარი',2);setResult('outMaterial040Cost',material040MaterialCost,'ლარი',2);setResult('outMaterial040TransportCost',material040TransportCost,'ლარი',2);setResult('outBallastMaterialCost',ballastMaterialCost,'ლარი',2);setResult('outBallastTransportCost',ballastTransportCost,'ლარი',2);setResult('outArmatureCost',armatureTotalCost,'ლარი',2);setResult('outConcreteLayingCost',concreteLayingTotalCost,'ლარი',2);setResult('outSubbaseCost',subbaseTotalCost,'ლარი',2);setResult('outEarthCost',earthTotalCost,'ლარი',2);setResult('outDrainageCost',drainageTotalCost,'ლარი',2);setResult('outExcavatorCost',excavatorCost,'ლარი',2);setResult('outTractorCost',tractorCost,'ლარი',2);setResult('outManCost',manCost,'ლარი',2);setResult('outServicePersonnelCost',servicePersonnelCost,'ლარი',2);setResult('outFuelCost',fuelCost,'ლარი',2);setResult('outDirectCostsTotal',directCostsTotal,'ლარი',2);setResult('outContingencyCost',contingencyCost,'ლარი',2);setResult('outOverheadCost',overheadCost,'ლარი',2);setResult('outFullCostWithoutVat',fullCostWithoutVat,'ლარი',2);setResult('outProfit',profit,'ლარი',2);setResult('outFinalPriceWithoutVat',finalPriceWithoutVat,'ლარი',2);setResult('outVatAmount',vatAmount,'ლარი',2);setResult('outFinalPriceWithVat',finalPriceWithVat,'ლარი',2);setResult('outCostPerSqm',hasData?costPerSqm:null,'ლარი',2);setResult('outPricePerSqm',hasData?pricePerSqm:null,'ლარი',2);setResult('outPricePerSqmWithVat',hasData?pricePerSqmWithVat:null,'ლარი',2);setResult('outCostPerMeter',hasData&&length>0?costPerMeter:null,'ლარი',2);setResult('outPricePerMeter',hasData&&length>0?pricePerMeter:null,'ლარი',2);setResult('outConcretePriceDelivered',concretePriceDelivered,'ლარი',2);setResult('outMaterial040PriceDelivered',material040PriceDelivered,'ლარი',2);setResult('outBallastPriceDelivered',ballastPriceDelivered,'ლარი',2);}
+function clearForm(){var defaults={concreteLoss:3,material040Loss:5,ballastLoss:5};INPUT_IDS.forEach(function(id){var el=elements[id];if(el&&el.type==='number'){el.value=defaults[id]!==undefined?defaults[id]:'';}});if(elements.drainageGrateUsed)elements.drainageGrateUsed.checked=false;if(elements.vatWithout)elements.vatWithout.checked=true;if(elements.validationMessage)elements.validationMessage.textContent='';calculate();}
+function doPrint(){var dateEl=document.getElementById('printDate');if(dateEl){dateEl.textContent=new Date().toLocaleDateString('ka-GE',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});}window.print();}
+function bindEvents(){if(elements.calculateBtn)elements.calculateBtn.addEventListener('click',function(){validate();calculate();});if(elements.clearBtn)elements.clearBtn.addEventListener('click',clearForm);if(elements.printBtn)elements.printBtn.addEventListener('click',doPrint);INPUT_IDS.forEach(function(id){var el=elements[id];if(el)el.addEventListener('keypress',function(e){if(e.key==='Enter'){validate();calculate();}});});[elements.vatWithout,elements.vatWith].forEach(function(el){if(el)el.addEventListener('change',calculate);});if(elements.drainageGrateUsed)elements.drainageGrateUsed.addEventListener('change',calculate);document.querySelectorAll('input[type="number"]').forEach(function(el){el.addEventListener('input',function(){var v=parseFloat(el.value);if(el.value!==''&&!isNaN(v)&&v<0)el.value=0;});});}
+document.addEventListener('DOMContentLoaded',init);
+})();
+</script>
+</body>
+</html>

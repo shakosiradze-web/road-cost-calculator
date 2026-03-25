@@ -1,0 +1,439 @@
+/* ფონტი - ქართული ტექსტისთვის */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0f1419;
+    --bg-card: #1a2332;
+    --bg-input: #252f3d;
+    --border-color: #2d3a4d;
+    --text-primary: #e8eaed;
+    --text-secondary: #9aa0a6;
+    --accent: #4285f4;
+    --accent-hover: #5a9bf5;
+    --success: #34a853;
+    --highlight: #2d4a6f;
+    --profit: #34a853;
+    --error: #ea4335;
+}
+
+body {
+    font-family: 'Noto Sans Georgian', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* Sections */
+section {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+}
+
+section h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+section h2:not(:first-child) {
+    margin-top: 1.5rem;
+}
+
+/* Form */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.form-grid.vat-mode {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.input-group input[type="number"],
+.input-group input[type="text"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-family: inherit;
+    background: var(--bg-input);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:hover {
+    border-color: #3d4f66;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.2);
+}
+
+.input-group input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+.input-group input.error {
+    border-color: var(--error);
+}
+
+/* Checkbox & Radio */
+.checkbox-group,
+.radio-group {
+    flex-direction: row;
+    align-items: center;
+}
+
+.checkbox-label,
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.checkbox-label input,
+.radio-label input {
+    width: auto;
+    min-width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: center;
+}
+
+.btn {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-calculate {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-calculate:hover {
+    background: var(--accent-hover);
+}
+
+.btn-clear {
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+}
+
+.btn-clear:hover {
+    background: #2d3a4d;
+    border-color: #3d4f66;
+}
+
+.btn-print {
+    background: var(--success);
+    color: white;
+}
+
+.btn-print:hover {
+    background: #2d8a47;
+}
+
+/* Validation Message */
+.validation-message {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.validation-message:empty {
+    display: none;
+}
+
+.validation-message.error {
+    background: rgba(234, 67, 53, 0.15);
+    border: 1px solid var(--error);
+    color: #f28b82;
+}
+
+/* Output Section */
+.output-section h2 {
+    margin-bottom: 1.25rem;
+}
+
+.result-block {
+    margin-bottom: 1.75rem;
+}
+
+.result-block h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+    padding-left: 0.25rem;
+}
+
+.result-block.highlight-block h3 {
+    color: var(--accent);
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.75rem;
+}
+
+.result-card {
+    background: var(--bg-input);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.result-card.highlight {
+    background: var(--highlight);
+    border-color: var(--accent);
+}
+
+.result-card.profit {
+    background: rgba(52, 168, 83, 0.12);
+    border-color: var(--profit);
+}
+
+.result-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+.result-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.result-card.profit .result-value {
+    color: var(--profit);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* ========== Print Layout ========== */
+@media print {
+    body {
+        background: white;
+        color: #1a1a1a;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .output-section {
+        background: transparent;
+        border: none;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .output-section h2 {
+        font-size: 1.25rem;
+        color: #1a1a1a;
+        border-bottom: 2px solid #333;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+        page-break-after: avoid;
+    }
+
+    .result-block {
+        page-break-inside: avoid;
+        margin-bottom: 1.5rem;
+    }
+
+    .result-block h3 {
+        font-size: 1rem;
+        color: #333;
+        margin-bottom: 0.5rem;
+        page-break-after: avoid;
+    }
+
+    .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+
+    .result-card {
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        padding: 0.6rem;
+    }
+
+    .result-card.highlight {
+        background: #e8f0fe;
+        border-color: #4285f4;
+    }
+
+    .result-card.profit {
+        background: #e6f4ea;
+        border-color: #34a853;
+    }
+
+    .result-label {
+        font-size: 0.75rem;
+        color: #555;
+    }
+
+    .result-value {
+        font-size: 1rem;
+        color: #1a1a1a;
+    }
+
+    .result-card.profit .result-value {
+        color: #1e7e34;
+    }
+
+    /* Print header - only visible when printing */
+    .print-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #333;
+    }
+
+    .print-header h1 {
+        font-size: 1.5rem;
+        color: #1a1a1a;
+    }
+
+    .print-header p {
+        font-size: 0.9rem;
+        color: #555;
+    }
+}
+
+/* Add print header in HTML for print-only display - we'll add via JS or keep in HTML */
+.print-only {
+    display: none;
+}
+
+@media print {
+    .print-only {
+        display: block !important;
+    }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .container {
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
