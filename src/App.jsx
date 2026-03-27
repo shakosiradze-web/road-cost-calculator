@@ -8,6 +8,7 @@ import { ProductionPage } from './pages/ProductionPage';
 import { ConcreteSalesPage } from './pages/ConcreteSalesPage';
 import { ConcreteOrdersPage } from './pages/ConcreteOrdersPage';
 import { DebtorsPage } from './pages/DebtorsPage';
+import { ConcreteDeliveryLogPage } from './pages/ConcreteDeliveryLogPage';
 import { DrainageProductionPage } from './pages/DrainageProductionPage';
 import { DrainageSalesPage } from './pages/DrainageSalesPage';
 import { SalesPage } from './pages/SalesPage';
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="production" element={<ProductionPage />} />
           <Route path="concrete-sales" element={<ConcreteSalesPage />} />
           <Route path="concrete-orders" element={<ConcreteOrdersPage />} />
+          <Route path="concrete-delivery-log" element={<ConcreteDeliveryLogPage />} />
           <Route path="debtors" element={<DebtorsPage />} />
           <Route path="drainage-production" element={<DrainageProductionPage />} />
           <Route path="drainage-sales" element={<DrainageSalesPage />} />
