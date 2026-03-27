@@ -45,6 +45,12 @@ function createEmptyState() {
     drainageSalesEntries: [],
     concreteOrdersEntries: [],
     concreteDeliveryEntries: [],
+    concreteDeliveryMemory: {
+      clients: [],
+      objects: [],
+      trucks: [],
+      drivers: [],
+    },
     salesEntries: [],
     receivableEntries: [],
     cashEntries: [],
@@ -146,6 +152,26 @@ function normalizeConcreteDeliveryEntry(r) {
   };
 }
 
+function normalizeMemoryList(list) {
+  if (!Array.isArray(list)) return [];
+  const uniq = new Set();
+  for (const x of list) {
+    const v = String(x || '').trim();
+    if (v) uniq.add(v);
+  }
+  return [...uniq];
+}
+
+function normalizeConcreteDeliveryMemory(m) {
+  const x = m && typeof m === 'object' ? m : {};
+  return {
+    clients: normalizeMemoryList(x.clients),
+    objects: normalizeMemoryList(x.objects),
+    trucks: normalizeMemoryList(x.trucks),
+    drivers: normalizeMemoryList(x.drivers),
+  };
+}
+
 function normalizeState(p) {
   const e = createEmptyState();
   e.stockItems = Array.isArray(p.stockItems) ? p.stockItems.map(normalizeStockItem).filter(Boolean) : [];
@@ -155,6 +181,7 @@ function normalizeState(p) {
   e.drainageSalesEntries = Array.isArray(p.drainageSalesEntries) ? p.drainageSalesEntries.map(normalizeDrainageSaleEntry).filter(Boolean) : [];
   e.concreteOrdersEntries = Array.isArray(p.concreteOrdersEntries) ? p.concreteOrdersEntries.map(normalizeConcreteOrderEntry).filter(Boolean) : [];
   e.concreteDeliveryEntries = Array.isArray(p.concreteDeliveryEntries) ? p.concreteDeliveryEntries.map(normalizeConcreteDeliveryEntry).filter(Boolean) : [];
+  e.concreteDeliveryMemory = normalizeConcreteDeliveryMemory(p.concreteDeliveryMemory);
   e.salesEntries = Array.isArray(p.salesEntries) ? p.salesEntries : [];
   e.receivableEntries = Array.isArray(p.receivableEntries) ? p.receivableEntries : [];
   e.cashEntries = Array.isArray(p.cashEntries) ? p.cashEntries : [];
@@ -386,6 +413,13 @@ export function AppStateProvider({ children }) {
     setState((s) => ({
       ...s,
       concreteDeliveryEntries: [normalized, ...(s.concreteDeliveryEntries || [])],
+      concreteDeliveryMemory: normalizeConcreteDeliveryMemory({
+        ...(s.concreteDeliveryMemory || {}),
+        clients: [...(s.concreteDeliveryMemory?.clients || []), String(normalized.client || '').trim()],
+        objects: [...(s.concreteDeliveryMemory?.objects || []), String(normalized.objectAddress || '').trim()],
+        trucks: [...(s.concreteDeliveryMemory?.trucks || []), String(normalized.truckId || '').trim()],
+        drivers: [...(s.concreteDeliveryMemory?.drivers || []), String(normalized.driverName || '').trim()],
+      }),
     }));
     return { ok: true, id: normalized.id };
   }, []);

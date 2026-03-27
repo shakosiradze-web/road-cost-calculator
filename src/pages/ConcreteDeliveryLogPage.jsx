@@ -40,7 +40,18 @@ export function ConcreteDeliveryLogPage() {
 
   const orders = state.concreteOrdersEntries || [];
   const deliveries = state.concreteDeliveryEntries || [];
+  const memory = state.concreteDeliveryMemory || { clients: [], objects: [], trucks: [], drivers: [] };
   const selectedOrder = useMemo(() => orders.find((o) => o.id === orderId) || null, [orders, orderId]);
+
+  const remembered = useMemo(() => {
+    const uniq = (arr) => [...new Set(arr.map((x) => String(x || '').trim()).filter(Boolean))];
+    return {
+      clients: uniq([...(memory.clients || []), ...deliveries.map((d) => d.client)]),
+      objects: uniq([...(memory.objects || []), ...deliveries.map((d) => d.objectAddress)]),
+      trucks: uniq([...(memory.trucks || []), ...deliveries.map((d) => d.truckId)]),
+      drivers: uniq([...(memory.drivers || []), ...deliveries.map((d) => d.driverName)]),
+    };
+  }, [memory, deliveries]);
 
   useEffect(() => {
     if (!selectedOrder) return;
@@ -146,11 +157,11 @@ export function ConcreteDeliveryLogPage() {
           </label>
           <label className="field">
             <span className="field-label">კლიენტი</span>
-            <input className="field-input" value={client} onChange={(e) => setClient(e.target.value)} />
+            <input className="field-input" list="delivery-clients" value={client} onChange={(e) => setClient(e.target.value)} />
           </label>
           <label className="field">
             <span className="field-label">ობიექტი / მისამართი</span>
-            <input className="field-input" value={objectAddress} onChange={(e) => setObjectAddress(e.target.value)} />
+            <input className="field-input" list="delivery-objects" value={objectAddress} onChange={(e) => setObjectAddress(e.target.value)} />
           </label>
           <label className="field">
             <span className="field-label">ბეტონის მარკა</span>
@@ -162,11 +173,11 @@ export function ConcreteDeliveryLogPage() {
           </label>
           <label className="field">
             <span className="field-label">მანქანა / მიქსერი</span>
-            <input className="field-input" value={truckId} onChange={(e) => setTruckId(e.target.value)} />
+            <input className="field-input" list="delivery-trucks" value={truckId} onChange={(e) => setTruckId(e.target.value)} />
           </label>
           <label className="field">
             <span className="field-label">მძღოლი</span>
-            <input className="field-input" value={driverName} onChange={(e) => setDriverName(e.target.value)} />
+            <input className="field-input" list="delivery-drivers" value={driverName} onChange={(e) => setDriverName(e.target.value)} />
           </label>
           <label className="field">
             <span className="field-label">მიწოდებული რაოდენობა (მ³)</span>
@@ -199,6 +210,27 @@ export function ConcreteDeliveryLogPage() {
               რეისის ჩაწერა
             </button>
           </div>
+
+          <datalist id="delivery-clients">
+            {remembered.clients.map((v) => (
+              <option key={v} value={v} />
+            ))}
+          </datalist>
+          <datalist id="delivery-objects">
+            {remembered.objects.map((v) => (
+              <option key={v} value={v} />
+            ))}
+          </datalist>
+          <datalist id="delivery-trucks">
+            {remembered.trucks.map((v) => (
+              <option key={v} value={v} />
+            ))}
+          </datalist>
+          <datalist id="delivery-drivers">
+            {remembered.drivers.map((v) => (
+              <option key={v} value={v} />
+            ))}
+          </datalist>
         </form>
       </TableCard>
 
